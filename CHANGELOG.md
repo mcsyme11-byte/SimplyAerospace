@@ -4,6 +4,13 @@
 
 Every version of https://mcsyme11-byte.github.io/SimplyAerospace/, newest first. Semantic versioning (MAJOR.MINOR.PATCH); the footer build stamp shows the current one. Every release adds a `## vX.Y.Z` section here (the Site check fails without it).
 
+## v3.2.0 — 2026.12.10
+- **The in-depth turn — breakdowns, levelled up.** Explainers can now carry a *live, interactive diagram*. The breakdown becomes the place where the real depth lives; the reel is the hook.
+  - **"Tilt the Earth"** — the *Why do we have seasons?* explainer now has a diagram you can drive: drag through the year and watch the Sun's sub-solar point, noon Sun height, daylight and season update in real time; flip between the northern and southern hemispheres. Accurate to the article (axis points one fixed way; the orbit decides which hemisphere leans sunward).
+  - Diagrams are a registry (`DIAGRAMS`) keyed by explainer id — adding one to another explainer means adding an entry, nothing else. Rolled out article by article from here.
+- **Nova — a mascot.** A clean, hand-drawn SVG astronaut cadet (scalable, posable: wave/point/cheer/think). She greets visitors, narrates Mission Control, and guides the Kids Zone.
+- **Kids Zone (`#/kids`).** A dedicated, friendlier front door for ages 7–11 — Nova's greeting, big rounded tiles (Missions, Explained for kids, My patches, Quick quiz) and a kid-friendly Mission Control briefing. Its styling is fully contained, so the rest of the site keeps its "old money" look. Added to the main nav and footer. Reuses existing progress storage — no new data kept.
+
 ## v3.1.2 — 2026.11.19
 - **Branding everywhere in the repo:**
   - every document starts with the mission patch and ends with the credit and trademark line;

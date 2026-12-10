@@ -861,6 +861,68 @@
   @media(max-width:860px){ .footgrid{grid-template-columns:repeat(3,1fr)} .footbrand{grid-column:1/-1} }
   @media(max-width:520px){ .footgrid{grid-template-columns:1fr 1fr; gap:28px 20px} }
   @media(max-width:700px){ footer{padding-bottom:84px} }
+  /* ===== v4 · Nova mascot · kids zone · interactive diagrams — © Malcolm Syme · mcsyme11@gmail.com ===== */
+  .nvbox{display:block}
+  .nvbox svg{display:block;width:100%;height:100%}
+  /* kids zone — contained, friendlier; does not affect the rest of the site */
+  .kz{--kr:22px; position:relative; overflow:hidden; border:1px solid var(--line); border-radius:26px; padding:34px;
+      margin:10px 0 40px;
+      background:radial-gradient(1200px 400px at 82% -12%,rgba(111,182,232,.10),transparent 60%),
+                 radial-gradient(900px 400px at 0% 0%,rgba(143,209,158,.08),transparent 60%),var(--bg2)}
+  .kz-lab{position:absolute;top:14px;right:18px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .kz-greet{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+  .kz-greet h2{font-family:var(--display);font-weight:600;font-size:34px;margin:2px 0 4px;line-height:1.1}
+  .kz-eye{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8fd19e}
+  .kz-bubble{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;color:var(--text);font-size:18px}
+  .kz-bubble::before{content:"";position:absolute;left:-10px;top:24px;border:8px solid transparent;border-right-color:var(--card)}
+  .kz-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+  .kz-tile{display:flex;flex-direction:column;justify-content:flex-end;min-height:156px;border:1px solid var(--line);border-radius:var(--kr);
+      padding:22px 20px;color:var(--text);text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),border-color .15s}
+  .kz-tile:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .kz-tile .ic{font-size:30px;margin-bottom:auto;line-height:1}
+  .kz-tile h3{font-family:var(--display);font-weight:600;font-size:22px;margin:12px 0 2px}
+  .kz-tile p{margin:0;font-size:14px;color:var(--ink2)}
+  .kz-tile.t-miss{background:linear-gradient(180deg,rgba(111,182,232,.16),rgba(111,182,232,.04))}
+  .kz-tile.t-learn{background:linear-gradient(180deg,rgba(143,209,158,.16),rgba(143,209,158,.04))}
+  .kz-tile.t-patch{background:linear-gradient(180deg,rgba(232,154,76,.15),rgba(232,154,76,.04))}
+  .kz-tile.t-quiz{background:linear-gradient(180deg,rgba(192,160,98,.16),rgba(192,160,98,.04))}
+  .kz-mc{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--kr);overflow:hidden}
+  .kz-mc .top{padding:12px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .kz-mc .body{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:24px}
+  .kz-mc h3{font-family:var(--display);font-weight:600;font-size:26px;margin:4px 0 8px}
+  .kz-mc .lead{font-size:18px;color:var(--text);margin:0 0 14px}
+  .kz-fuel{height:18px;max-width:360px;border-radius:12px;background:rgba(255,255,255,.06);overflow:hidden;margin:8px 0 2px}
+  .kz-fuel > span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#bfe3ff)}
+  .kz-rl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:16px}
+  .kz-patch{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .kz-patch i{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-style:normal;font-size:15px;background:radial-gradient(circle at 50% 40%,rgba(192,160,98,.18),transparent)}
+  .kz-patch i.off{border-color:var(--line2);color:var(--line2);background:none}
+  .mc-nova{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:6px 0 26px}
+  .mc-nova p{margin:0;color:var(--ink2);font-size:16px}
+  .mc-nova b{color:var(--text)}
+  @media(max-width:820px){ .kz-tiles{grid-template-columns:repeat(2,1fr)} .kz-greet{grid-template-columns:110px 1fr} }
+  @media(max-width:560px){ .kz{padding:22px} .kz-mc .body{grid-template-columns:1fr} .kz-mc .body .nvbox{max-width:120px} .mc-nova{grid-template-columns:72px 1fr} }
+  /* interactive diagram figure (one per explainer, when one exists) */
+  .dgfig{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;margin:34px 0}
+  .dglab{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .dglive{color:var(--deep);background:#8fd19e;border-radius:20px;padding:2px 9px;letter-spacing:.14em}
+  .dgfig h4{font-family:var(--display);font-weight:600;font-size:21px;margin:2px 0 16px}
+  .dgwrap{display:grid;grid-template-columns:1fr 250px;gap:22px;align-items:center}
+  .dgread{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .dgrl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:13px}
+  .dgrl:first-child{margin-top:0}
+  .dgrv{font-size:20px;color:var(--bright);line-height:1.3}
+  .dgslide{display:flex;align-items:center;gap:14px;margin-top:16px}
+  .dgslide input[type=range]{flex:1;accent-color:var(--gold)}
+  .dgends{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .dgmonths{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;margin-top:5px}
+  .dghemi{margin-top:12px;font-size:13.5px;color:var(--dim)}
+  .dgseg{display:inline-flex;border:1px solid var(--line2);border-radius:30px;overflow:hidden;margin-left:8px;vertical-align:middle}
+  .dgseg button{font-family:var(--body);font-size:13px;background:transparent;color:var(--ink2);border:0;padding:6px 14px;cursor:pointer}
+  .dgseg button.on{background:var(--gold);color:var(--deep)}
+  .dgnote{font-size:13.5px;color:var(--dim);margin:16px 0 0}
+  .dgcap{background:rgba(143,209,158,.07);border:1px solid rgba(143,209,158,.3);border-radius:12px;padding:16px 18px;margin:24px 0;color:var(--text)}
+  @media(max-width:760px){ .dgwrap{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -878,6 +940,7 @@
       <a href="#/explainers" data-nav="explainers">Explainers</a>
       <a href="#/myths" data-nav="myths">Myths</a>
       <a href="#/missions" data-nav="missions">Mission Control</a>
+      <a href="#/kids" data-nav="kids">Kids Zone</a>
       <a href="#/glossary" data-nav="glossary">Glossary</a>
       <div class="navmore">
         <button class="navmore-btn" onclick="toggleMore(event)" aria-expanded="false" aria-haspopup="true">More <span aria-hidden="true">▾</span></button>
@@ -922,7 +985,7 @@
         <div class="foothandles" id="footlinks"></div></div>
       </div>
       <nav class="footcol" aria-label="Explore"><h4>Explore</h4><a href="#/explainers">All explainers</a><a href="#/t/aviation">Aviation</a><a href="#/t/space">Space</a><a href="#/t/propulsion">Propulsion</a><a href="#/myths">Myth Index</a></nav>
-      <nav class="footcol" aria-label="Learn"><h4>Learn</h4><a href="#/start">Start Here</a><a href="#/quiz">Find your level</a><a href="#/levels">Levels</a><a href="#/missions">Mission Control</a><a href="#/glossary">Glossary</a></nav>
+      <nav class="footcol" aria-label="Learn"><h4>Learn</h4><a href="#/start">Start Here</a><a href="#/quiz">Find your level</a><a href="#/levels">Levels</a><a href="#/missions">Mission Control</a><a href="#/kids">Kids Zone</a><a href="#/glossary">Glossary</a></nav>
       <nav class="footcol" aria-label="About"><h4>About</h4><a href="#/about">The Story</a><a href="#/sources">Sources</a><a href="#/faq">FAQ</a><a href="#/legal">Legal</a></nav>
     </div>
     <figure class="footquote"><blockquote>“Somewhere, something incredible is waiting to be known.”</blockquote><figcaption>Sharon Begley</figcaption></figure>
@@ -947,8 +1010,8 @@
              the "Watch the Short" button opens the actual video.
              (YouTube is used first; Instagram is the fallback.)
    ============================================================ */
-const SITE_VERSION = "3.1.2";
-const BUILD_DATE = "2026.11.19";
+const SITE_VERSION = "3.2.0";
+const BUILD_DATE = "2026.12.10";
 const CHANNELS = {
   youtube:   "https://www.youtube.com/@SimplyAerospace",
   instagram: "https://www.instagram.com/simplyaerospace"
@@ -2020,6 +2083,7 @@ function renderArticle(v){
         <div class="m"><div class="rowlab">The myth</div><p>${esc(v.myth)}</p></div>
         <div class="t"><div class="rowlab">The truth</div><p>${esc(v.truth)}</p></div>
       </div>
+      ${DIAGRAMS[v.id] ? DIAGRAMS[v.id].html : ""}
       ${sections}
       <div class="deeper reveal"><h3>Go deeper \u2014 the parts that didn't fit in the video</h3><ul>${deeper}</ul></div>
       <div class="sources reveal"><h3>Sources &amp; further reading</h3><ol>${sources}</ol></div>
@@ -2028,6 +2092,7 @@ function renderArticle(v){
       <div class="learnnext"><button class="btn solid glowbtn" onclick="openLearnModal('${v.id}')">What should I learn next?</button></div>
     </article>
   </div>`;
+  if(DIAGRAMS[v.id] && DIAGRAMS[v.id].init){ try{ DIAGRAMS[v.id].init(); }catch(e){ if(window.console) console.warn("diagram init failed", e); } }
 }
 
 function scrollToId(id){
@@ -2154,6 +2219,7 @@ function renderMissions(){
     </a>`).join("");
   app.innerHTML = pageHead("For younger engineers · ages 7–11", "Mission <em>Control.</em>",
     "Pick a mission and fly it yourself. Each one is a short adventure in stages — every choice has a real consequence and a reason, so you'll be doing genuine aerospace thinking, and a little math, without even noticing.") + `
+    <div class="mc-nova reveal"><div class="nvbox" style="height:96px">${nova("wave","happy")}</div><p>Hi, I'm <b>Nova</b> — your flight director. Pick a mission and I'll fly it with you. New here? The <a href="#/kids" style="color:var(--bright)">Kids Zone</a> is a gentler way in.</p></div>
     <div class="mpatchbar reveal">Mission patches earned: <b>${earned.length} / ${MISSIONS.length}</b>${earned.length===MISSIONS.length?" — every patch, Commander. Incredible.":""}</div>
     <div class="mhub">${cards}</div>`;
 }
@@ -2838,6 +2904,161 @@ function markNav(){
   document.querySelectorAll(".topbar [data-nav]").forEach(a=>{ if(a.dataset.nav===key) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   const t=document.querySelector(".navtoggle"); if(t) t.setAttribute("aria-expanded","false");
 }
+/* ============================================================
+   Nova — the Simply Aerospace cadet mascot.
+   Clean hand-drawn SVG, scalable, posable. © Malcolm Syme · mcsyme11@gmail.com
+   nova(pose, expr): pose = wave|point|cheer|float ; expr = happy|excited|think
+   ============================================================ */
+function _nvFace(expr){
+  if(expr==="excited") return '<circle cx="86" cy="66" r="6" fill="#EDE6D3"/><circle cx="112" cy="66" r="6" fill="#EDE6D3"/><circle cx="84" cy="64" r="1.8" fill="#fff"/><circle cx="110" cy="64" r="1.8" fill="#fff"/><path d="M78 60 Q86 54 94 60" fill="none" stroke="#EDE6D3" stroke-width="2.4" stroke-linecap="round"/><path d="M106 60 Q114 54 122 60" fill="none" stroke="#EDE6D3" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="100" cy="86" rx="8" ry="9" fill="#EDE6D3"/>';
+  if(expr==="think") return '<circle cx="86" cy="68" r="5.5" fill="#EDE6D3"/><circle cx="112" cy="68" r="5.5" fill="#EDE6D3"/><circle cx="87" cy="66" r="1.6" fill="#fff"/><circle cx="113" cy="66" r="1.6" fill="#fff"/><path d="M106 58 Q114 55 122 59" fill="none" stroke="#EDE6D3" stroke-width="2.4" stroke-linecap="round"/><path d="M90 85 Q100 82 110 86" fill="none" stroke="#EDE6D3" stroke-width="3" stroke-linecap="round"/>';
+  return '<circle cx="86" cy="68" r="5.5" fill="#EDE6D3"/><circle cx="112" cy="68" r="5.5" fill="#EDE6D3"/><circle cx="84" cy="66" r="1.6" fill="#fff"/><circle cx="110" cy="66" r="1.6" fill="#fff"/><path d="M86 82 Q100 92 114 82" fill="none" stroke="#EDE6D3" stroke-width="3.2" stroke-linecap="round"/>';
+}
+function _nvArms(pose){
+  const G=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="10" fill="#C0A062"/>';
+  if(pose==="wave") return '<path d="M64 126 Q40 120 36 92" fill="none" stroke="#EDE6D3" stroke-width="20" stroke-linecap="round"/>'+G(35,88)+'<path d="M136 126 Q150 150 150 168" fill="none" stroke="#EDE6D3" stroke-width="20" stroke-linecap="round"/>'+G(150,170);
+  if(pose==="point") return '<path d="M64 128 Q52 150 52 168" fill="none" stroke="#EDE6D3" stroke-width="20" stroke-linecap="round"/>'+G(52,170)+'<path d="M136 126 Q164 128 182 136" fill="none" stroke="#EDE6D3" stroke-width="20" stroke-linecap="round"/>'+G(184,138);
+  if(pose==="cheer") return '<path d="M64 126 Q46 104 50 80" fill="none" stroke="#EDE6D3" stroke-width="20" stroke-linecap="round"/>'+G(50,76)+'<path d="M136 126 Q154 104 150 80" fill="none" stroke="#EDE6D3" stroke-width="20" stroke-linecap="round"/>'+G(150,76);
+  return '<path d="M64 128 Q44 140 40 160" fill="none" stroke="#EDE6D3" stroke-width="20" stroke-linecap="round"/>'+G(39,162)+'<path d="M136 128 Q156 140 160 160" fill="none" stroke="#EDE6D3" stroke-width="20" stroke-linecap="round"/>'+G(161,162);
+}
+function nova(pose,expr){
+  pose=pose||"wave"; expr=expr||"happy";
+  return '<svg viewBox="0 0 200 250" width="100%" height="100%" role="img" aria-label="Nova, the Simply Aerospace cadet">'+
+    '<rect x="66" y="104" width="68" height="78" rx="20" fill="#2a3446" stroke="#C0A062" stroke-width="1.5"/>'+
+    '<path d="M86 176 L82 224" stroke="#EDE6D3" stroke-width="22" stroke-linecap="round"/><path d="M114 176 L118 224" stroke="#EDE6D3" stroke-width="22" stroke-linecap="round"/>'+
+    '<rect x="70" y="222" width="26" height="14" rx="6" fill="#C0A062"/><rect x="104" y="222" width="26" height="14" rx="6" fill="#C0A062"/>'+
+    _nvArms(pose)+
+    '<rect x="60" y="112" width="80" height="74" rx="26" fill="#EDE6D3" stroke="#C0A062" stroke-width="2"/>'+
+    '<path d="M60 150 h80" stroke="#C0A062" stroke-width="1.5" stroke-opacity="0.5"/>'+
+    '<circle cx="100" cy="150" r="13" fill="#0C1119" stroke="#C0A062" stroke-width="2"/>'+
+    '<ellipse cx="100" cy="150" rx="11" ry="4.5" fill="none" stroke="#C0A062" stroke-width="1.6" transform="rotate(-20 100 150)"/>'+
+    '<circle cx="100" cy="150" r="2.4" fill="#E2C88E"/>'+
+    '<rect x="86" y="104" width="28" height="12" rx="6" fill="#C0A062"/>'+
+    '<circle cx="100" cy="66" r="48" fill="#EDE6D3" stroke="#C0A062" stroke-width="4"/>'+
+    '<rect x="66" y="44" width="68" height="50" rx="24" fill="#0C1119" stroke="#C0A062" stroke-width="2.5"/>'+
+    '<path d="M74 54 Q86 46 100 46" fill="none" stroke="#ffffff" stroke-width="4" stroke-opacity="0.18" stroke-linecap="round"/>'+
+    _nvFace(expr)+
+    '<line x1="132" y1="40" x2="140" y2="28" stroke="#C0A062" stroke-width="2.5"/><circle cx="141" cy="26" r="4" fill="#8fd19e"/>'+
+  '</svg>';
+}
+
+/* ============================================================
+   Kids Zone — a contained, friendlier front door (route #/kids).
+   Reuses existing storage (sa_patches); changes nothing elsewhere.
+   ============================================================ */
+function renderKids(){
+  setTitle("Kids Zone");
+  const earned=getPatches(), total=MISSIONS.length, m0=MISSIONS[0];
+  let stars=""; for(let i=0;i<total;i++) stars+='<i class="'+(i<earned.length?"":"off")+'">\u2605</i>';
+  app.innerHTML =
+    pageHead("A room of its own \u00B7 ages 7\u201311", "The <em>Kids Zone.</em>",
+      "A friendlier corner of Simply Aerospace, with Nova as your guide. Fly missions, earn patches, and learn how flying and space really work \u2014 the fun way.") +
+    '<div class="kz">'+
+      '<div class="kz-lab">Kids Zone</div>'+
+      '<div class="kz-greet"><div class="nvbox" style="height:170px">'+nova("wave","happy")+'</div>'+
+        '<div><div class="kz-eye">Junior Engineers \u00B7 ages 7\u201311</div>'+
+          '<h2>Hi, I\u2019m <span style="color:var(--bright)">Nova</span>! Ready to fly?</h2>'+
+          '<div class="kz-bubble">Pick a mission, earn a patch, and learn how flying and space really work. No math unless you want it.</div></div></div>'+
+      '<div class="kz-tiles">'+
+        '<a class="kz-tile t-miss" href="#/missions"><span class="ic">\uD83D\uDE80</span><h3>Missions</h3><p>Fly '+total+' missions. Earn patches.</p></a>'+
+        '<a class="kz-tile t-learn" href="#/explainers" onclick="EXF={topic:\'all\',level:\'junior\',q:\'\'}"><span class="ic">\uD83D\uDCA1</span><h3>Explained for kids</h3><p>Big ideas, tiny words.</p></a>'+
+        '<a class="kz-tile t-patch" href="#/missions"><span class="ic">\uD83C\uDF96\uFE0F</span><h3>My patches</h3><p>'+earned.length+' / '+total+' collected</p></a>'+
+        '<a class="kz-tile t-quiz" href="#/quiz"><span class="ic">\u2753</span><h3>Quick quiz</h3><p>Find your level.</p></a>'+
+      '</div>'+
+      '<div class="kz-mc"><div class="top">\u25CF Mission Control \u2014 kid-friendly</div>'+
+        '<div class="body"><div class="nvbox" style="height:170px">'+nova("point","happy")+'</div>'+
+          '<div><div class="kz-eye" style="color:var(--blue)">Mission 01 \u00B7 '+m0.steps.length+' stages</div>'+
+            '<h3>'+esc(m0.title)+'</h3>'+
+            '<p class="lead">'+esc(m0.blurb)+'</p>'+
+            '<div style="display:flex;gap:12px;margin:4px 0 2px;flex-wrap:wrap"><a class="btn solid" href="#/missions/'+m0.id+'">Begin this mission \u2192</a><a class="btn ghost" href="#/missions">All missions</a></div>'+
+            '<div class="kz-rl">Patches earned</div><div class="kz-patch">'+stars+'</div>'+
+          '</div></div></div>'+
+    '</div>';
+}
+
+/* ============================================================
+   Interactive diagrams — one entry per explainer id. Adding a
+   diagram to an explainer means adding an entry here, nothing else.
+   renderArticle() drops DIAGRAMS[id].html after the myth box and
+   calls DIAGRAMS[id].init() once the markup is live.
+   ============================================================ */
+const DIAGRAMS = {
+  seasons: {
+    html:
+      '<figure class="dgfig reveal">'+
+        '<figcaption class="dglab"><span class="dglive">\u25CF live</span> Figure 1 \u2014 drag through the year</figcaption>'+
+        '<h4>Tilt the Earth: watch the seasons change</h4>'+
+        '<div class="dgwrap">'+
+          '<div>'+
+            '<svg id="seasonSvg" viewBox="0 0 560 360" width="100%" style="display:block" role="img" aria-label="Earth orbiting the Sun with its axis tilted 23.5 degrees"></svg>'+
+            '<div class="dgslide"><span class="dgends">Jun</span><input id="seasonSlide" type="range" min="0" max="1000" value="0" aria-label="Time of year, June to June"><span class="dgends">Jun</span></div>'+
+            '<div class="dgmonths"><span>Jun</span><span>Sep</span><span>Dec</span><span>Mar</span><span>Jun</span></div>'+
+            '<div class="dghemi">Looking at: <span id="hemiName">northern</span> hemisphere'+
+              '<span class="dgseg" id="hemiSeg"><button class="on" data-h="N">North</button><button data-h="S">South</button></span></div>'+
+          '</div>'+
+          '<div class="dgread">'+
+            '<div class="dgrl">Month</div><div class="dgrv" id="roMonth">June</div>'+
+            '<div class="dgrl">Sunlight overhead at</div><div class="dgrv" id="roSub">23.5\u00B0 N</div>'+
+            '<div class="dgrl">Noon Sun height</div><div class="dgrv" id="roSun">High</div>'+
+            '<div class="dgrl">Daylight</div><div class="dgrv" id="roDay">Long</div>'+
+            '<div class="dgrl">Season (<span id="roHemi">north</span>)</div><div class="dgrv" id="roSeason" style="color:var(--amber)">Summer</div>'+
+          '</div>'+
+        '</div>'+
+        '<p class="dgnote">The tilt always points the same way in space. As Earth orbits, each hemisphere takes its turn leaning toward the Sun \u2014 getting higher, more concentrated light and longer days. That\u2019s summer.</p>'+
+      '</figure>'+
+      '<div class="dgcap">\uD83D\uDCA1 <b>Why the breakdown beats the reel:</b> a short can show you the idea \u2014 here you can drive it. Tilt the planet, flip hemispheres, and see for yourself why January is summer in Australia.</div>',
+    init: function(){
+      const svg=document.getElementById("seasonSvg"); if(!svg) return;
+      const EC={x:380,y:180,r:120}, SUN={x:95,y:180}, rad=d=>d*Math.PI/180;
+      let hemi="N";
+      let rays="";
+      for(let i=0;i<7;i++){ const y=70+i*(220/6); rays+='<line x1="150" y1="'+y+'" x2="'+(EC.x-EC.r-6)+'" y2="'+y+'" stroke="#C0A062" stroke-opacity="0.32" stroke-width="2"/><polygon points="'+(EC.x-EC.r-6)+','+y+' '+(EC.x-EC.r-16)+','+(y-5)+' '+(EC.x-EC.r-16)+','+(y+5)+'" fill="#C0A062" fill-opacity="0.4"/>'; }
+      svg.innerHTML =
+        '<defs><radialGradient id="dgSunG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE8B0"/><stop offset="55%" stop-color="#E89A4C"/><stop offset="100%" stop-color="#8a4a1e"/></radialGradient>'+
+        '<clipPath id="dgEarthClip"><circle cx="'+EC.x+'" cy="'+EC.y+'" r="'+EC.r+'"/></clipPath></defs>'+
+        '<circle cx="'+SUN.x+'" cy="'+SUN.y+'" r="90" fill="#FFCF6A" opacity="0.08"/>'+
+        '<circle cx="'+SUN.x+'" cy="'+SUN.y+'" r="46" fill="url(#dgSunG)"/>'+
+        '<text x="'+SUN.x+'" y="'+(SUN.y+78)+'" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#98A0AB" letter-spacing="2">SUN</text>'+
+        rays+
+        '<g clip-path="url(#dgEarthClip)"><circle cx="'+EC.x+'" cy="'+EC.y+'" r="'+EC.r+'" fill="#16324a"/><circle cx="'+EC.x+'" cy="'+EC.y+'" r="'+EC.r+'" fill="#6FB6E8" fill-opacity="0.14"/><g id="dgNightG"><rect x="'+EC.x+'" y="'+(EC.y-EC.r)+'" width="'+(EC.r+4)+'" height="'+(EC.r*2)+'" fill="#0C1119" fill-opacity="0.82"/></g></g>'+
+        '<circle cx="'+EC.x+'" cy="'+EC.y+'" r="'+EC.r+'" fill="none" stroke="#6FB6E8" stroke-width="2" stroke-opacity="0.6"/>'+
+        '<line x1="'+(EC.x-EC.r)+'" y1="'+EC.y+'" x2="'+(EC.x+EC.r)+'" y2="'+EC.y+'" stroke="#ffffff" stroke-opacity="0.16" stroke-dasharray="3 6"/>'+
+        '<g id="dgAxisG"><line x1="'+EC.x+'" y1="'+(EC.y-EC.r-16)+'" x2="'+EC.x+'" y2="'+(EC.y+EC.r+16)+'" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="4 5"/><text id="dgN" font-family="Georgia,serif" font-size="12" fill="#cfe0ff" text-anchor="middle">N</text><text id="dgS" font-family="Georgia,serif" font-size="12" fill="#cfe0ff" text-anchor="middle">S</text></g>'+
+        '<g id="dgSubsun"><circle r="9" fill="#FFE8B0"/><circle r="4.5" fill="#E89A4C"/></g>';
+      const nightG=svg.querySelector("#dgNightG"), axisG=svg.querySelector("#dgAxisG"), subsun=svg.querySelector("#dgSubsun"), dgN=svg.querySelector("#dgN"), dgS=svg.querySelector("#dgS");
+      const roMonth=document.getElementById("roMonth"),roSub=document.getElementById("roSub"),roSun=document.getElementById("roSun"),roDay=document.getElementById("roDay"),roSeason=document.getElementById("roSeason"),roHemi=document.getElementById("roHemi"),hemiName=document.getElementById("hemiName");
+      const months=["June","July","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","June"];
+      function update(s){
+        const L=Math.cos(2*Math.PI*s), subLat=23.5*L;
+        axisG.setAttribute("transform","rotate(23.5 "+EC.x+" "+EC.y+")");
+        const ar=rad(23.5);
+        dgN.setAttribute("x",EC.x+Math.sin(ar)*(EC.r+16)); dgN.setAttribute("y",EC.y-Math.cos(ar)*(EC.r+16)+4);
+        dgS.setAttribute("x",EC.x-Math.sin(ar)*(EC.r+16)); dgS.setAttribute("y",EC.y+Math.cos(ar)*(EC.r+16)+4);
+        nightG.setAttribute("transform","rotate("+(-subLat)+" "+EC.x+" "+EC.y+")");
+        subsun.setAttribute("transform","translate("+(EC.x-EC.r*Math.cos(rad(subLat)))+","+(EC.y-EC.r*Math.sin(rad(subLat)))+")");
+        const sign=hemi==="N"?1:-1, Leff=L*sign, mi=Math.round(s*12), lat=45*sign, noon=90-Math.abs(lat-subLat);
+        roMonth.textContent=months[mi];
+        roSub.textContent=Math.abs(subLat).toFixed(1)+"\u00B0 "+(subLat>=0?"N":"S");
+        roSun.textContent=(noon>55?"High":noon>35?"Medium":"Low")+" ("+noon.toFixed(0)+"\u00B0)";
+        roDay.textContent=Leff>0.35?"Long":Leff<-0.35?"Short":"About 12 h";
+        roSeason.textContent=Leff>0.35?"Summer":Leff<-0.35?"Winter":(Math.sin(2*Math.PI*s)*sign>0?"Autumn":"Spring");
+        roSeason.style.color=Leff>0.35?"#E89A4C":Leff<-0.35?"#6FB6E8":"#8fd19e";
+      }
+      const slide=document.getElementById("seasonSlide");
+      slide.addEventListener("input",function(){ update(slide.value/1000); });
+      const seg=document.getElementById("hemiSeg");
+      seg.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){
+        seg.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on"); hemi=b.dataset.h;
+        if(roHemi) roHemi.textContent=hemi==="N"?"north":"south";
+        if(hemiName) hemiName.textContent=hemi==="N"?"northern":"southern";
+        update(slide.value/1000);
+      }); });
+      update(0);
+    }
+  }
+};
+
 function router(){
   const _n=document.querySelector(".navlinks"); if(_n) _n.classList.remove("open");
   markNav(); setTimeout(settleOrbit, 0);
@@ -2860,6 +3081,7 @@ function router(){
   if(h==="/glossary"){ renderGlossary(); window.scrollTo(0,0); return; }
   if(h.startsWith("/glossary/")){ renderGlossary(decodeURIComponent(h.slice(10))); return; }
   if(h==="/missions"){ MRUN=null; renderMissions(); window.scrollTo(0,0); return; }
+  if(h==="/kids"){ renderKids(); window.scrollTo(0,0); return; }
   if(h.startsWith("/missions/")){ MRUN=null; startMission(decodeURIComponent(h.slice(10))); window.scrollTo(0,0); return; }
   if(h==="/myths"){ renderMyths(); window.scrollTo(0,0); return; }
   if(h==="/sources"){ renderSources(); window.scrollTo(0,0); return; }
