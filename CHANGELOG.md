@@ -4,6 +4,11 @@
 
 Every version of https://mcsyme11-byte.github.io/SimplyAerospace/, newest first. Semantic versioning (MAJOR.MINOR.PATCH); the footer build stamp shows the current one. Every release adds a `## vX.Y.Z` section here (the Site check fails without it).
 
+## v3.3.0 — 2026.12.10
+- **Second live diagram — tides.** *What causes the tides?* now has an interactive figure: swing the Moon around Earth and watch the **two tidal bulges** follow the Earth–Moon line, while the Sun turns the tides from **spring** (new/full Moon, pulls add) to **neap** (quarters, pulls fight). The thing a reel can't show, made drivable.
+- **Top-nav tidied.** With the Kids Zone added, the bar was crowding; "Mission Control" and "Kids Zone" could wrap to two lines in Georgia. Glossary moves into the **More** menu, nav labels no longer break mid-word, and spacing is tightened — five clean items plus More.
+- **Fix — reduced-motion stats.** On Home, visitors who prefer reduced motion were seeing the headline counts stuck at "0". They now show their real values (explainers, levels, sources) with the animation off.
+
 ## v3.2.0 — 2026.12.10
 - **The in-depth turn — breakdowns, levelled up.** Explainers can now carry a *live, interactive diagram*. The breakdown becomes the place where the real depth lives; the reel is the hook.
   - **"Tilt the Earth"** — the *Why do we have seasons?* explainer now has a diagram you can drive: drag through the year and watch the Sun's sub-solar point, noon Sun height, daylight and season update in real time; flip between the northern and southern hemispheres. Accurate to the article (axis points one fixed way; the orbit decides which hemisphere leans sunward).

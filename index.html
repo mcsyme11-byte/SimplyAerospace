@@ -662,8 +662,8 @@
   .topbar .mark{width:36px; height:36px}
   .topbar .brand b{font-family:var(--display); font-weight:400; font-size:19px; letter-spacing:.04em; text-transform:none}
   .topbar .brandtext i{display:none}
-  .topbar .navlinks{display:flex; position:static; flex-direction:row; align-items:center; gap:24px; margin-left:auto; background:none; border:0; box-shadow:none; padding:0; min-width:0}
-  .topbar .navlinks a,.navmore-btn{font-family:var(--body); font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink2); text-decoration:none; position:relative; padding:6px 0}
+  .topbar .navlinks{display:flex; position:static; flex-direction:row; align-items:center; gap:21px; margin-left:auto; background:none; border:0; box-shadow:none; padding:0; min-width:0}
+  .topbar .navlinks a,.navmore-btn{font-family:var(--body); font-size:12.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink2); text-decoration:none; position:relative; padding:6px 0; white-space:nowrap}
   .topbar .navlinks > a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .3s var(--ease)}
   .topbar .navlinks > a:hover,.navmore-btn:hover{color:var(--text)}
   .topbar .navlinks > a:hover::after,.topbar .navlinks > a[aria-current]::after{transform:scaleX(1)}
@@ -941,7 +941,6 @@
       <a href="#/myths" data-nav="myths">Myths</a>
       <a href="#/missions" data-nav="missions">Mission Control</a>
       <a href="#/kids" data-nav="kids">Kids Zone</a>
-      <a href="#/glossary" data-nav="glossary">Glossary</a>
       <div class="navmore">
         <button class="navmore-btn" onclick="toggleMore(event)" aria-expanded="false" aria-haspopup="true">More <span aria-hidden="true">▾</span></button>
         <div class="navmore-menu">
@@ -949,6 +948,7 @@
           <a href="#/start" data-nav="start">Start Here</a>
           <a href="#/quiz" data-nav="quiz">Find your level</a>
           <a href="#/levels" data-nav="levels">The three levels</a>
+          <a href="#/glossary" data-nav="glossary">Glossary</a>
           <span class="navgroup">Topics</span>
           <a href="#/t/aviation" data-nav="t/aviation">Aviation</a>
           <a href="#/t/space" data-nav="t/space">Space</a>
@@ -1010,7 +1010,7 @@
              the "Watch the Short" button opens the actual video.
              (YouTube is used first; Instagram is the fallback.)
    ============================================================ */
-const SITE_VERSION = "3.2.0";
+const SITE_VERSION = "3.3.0";
 const BUILD_DATE = "2026.12.10";
 const CHANNELS = {
   youtube:   "https://www.youtube.com/@SimplyAerospace",
@@ -3056,6 +3056,68 @@ const DIAGRAMS = {
       }); });
       update(0);
     }
+  },
+  tides: {
+    html:
+      '<figure class="dgfig reveal">'+
+        '<figcaption class="dglab"><span class="dglive">● live</span> Figure 1 — move the Moon around Earth</figcaption>'+
+        '<h4>Two bulges: why tides come in pairs</h4>'+
+        '<div class="dgwrap">'+
+          '<div>'+
+            '<svg id="tideSvg" viewBox="0 0 560 360" width="100%" style="display:block" role="img" aria-label="Earth stretched into two tidal bulges with the Moon orbiting and the Sun to one side"></svg>'+
+            '<div class="dgslide"><span class="dgends">New</span><input id="tideSlide" type="range" min="0" max="1000" value="0" aria-label="Moon phase through a month"><span class="dgends">New</span></div>'+
+            '<div class="dgmonths"><span>New</span><span>1st ¼</span><span>Full</span><span>3rd ¼</span><span>New</span></div>'+
+          '</div>'+
+          '<div class="dgread">'+
+            '<div class="dgrl">Moon phase</div><div class="dgrv" id="roPhase">New Moon</div>'+
+            '<div class="dgrl">Sun &amp; Moon</div><div class="dgrv" id="roAlign">In line</div>'+
+            '<div class="dgrl">Tide</div><div class="dgrv" id="roTide" style="color:var(--amber)">Spring tide</div>'+
+            '<div class="dgrl">Range</div><div class="dgrv" id="roRange">Largest</div>'+
+          '</div>'+
+        '</div>'+
+        '<p class="dgnote">The Moon stretches the whole ocean along the Earth–Moon line — a bulge toward it and one directly opposite — so Earth spins through two high tides a day. When the Sun lines up with the Moon (new and full) their pulls add for the biggest tides (spring); at the quarters they work against each other for the smallest (neap).</p>'+
+      '</figure>'+
+      '<div class="dgcap">💡 Drive it yourself: swing the Moon around and watch both bulges follow — and the Sun tip the tides from spring to neap and back.</div>',
+    init: function(){
+      const svg=document.getElementById("tideSvg"); if(!svg) return;
+      const EC={x:300,y:180,r:66}, R=120, deg=r=>r*180/Math.PI;
+      let sunRays="";
+      for(let i=0;i<5;i++){ const y=110+i*35; sunRays+='<line x1="34" y1="'+y+'" x2="150" y2="'+y+'" stroke="#E89A4C" stroke-opacity="0.22" stroke-width="2"/>'; }
+      svg.innerHTML =
+        '<defs><radialGradient id="tSunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE8B0"/><stop offset="60%" stop-color="#E89A4C"/><stop offset="100%" stop-color="#8a4a1e"/></radialGradient></defs>'+
+        '<circle cx="-8" cy="180" r="66" fill="url(#tSunG)"/>'+
+        '<text x="40" y="300" font-family="Georgia,serif" font-size="12" fill="#98A0AB" letter-spacing="2">SUN</text>'+
+        sunRays+
+        '<circle cx="'+EC.x+'" cy="'+EC.y+'" r="'+R+'" fill="none" stroke="#3A465C" stroke-opacity="0.55" stroke-dasharray="3 7"/>'+
+        '<ellipse id="tWater" cx="'+EC.x+'" cy="'+EC.y+'" rx="86" ry="78" fill="#6FB6E8" fill-opacity="0.16" stroke="#6FB6E8" stroke-opacity="0.5" stroke-width="1.5"/>'+
+        '<circle cx="'+EC.x+'" cy="'+EC.y+'" r="'+EC.r+'" fill="#16324a" stroke="#6FB6E8" stroke-opacity="0.6" stroke-width="1.5"/>'+
+        '<text x="'+EC.x+'" y="'+(EC.y+4)+'" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#B4AFA2">Earth</text>'+
+        '<g id="tBulge"></g>'+
+        '<g id="tMoon"><circle r="13" fill="#cfd2d6" stroke="#8a8f98" stroke-width="1.5"/><circle r="13" fill="#0C1119" fill-opacity="0.12"/><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#3a3f47">Moon</text></g>';
+      const water=svg.querySelector("#tWater"), moon=svg.querySelector("#tMoon"), bulge=svg.querySelector("#tBulge");
+      const roPhase=document.getElementById("roPhase"), roAlign=document.getElementById("roAlign"), roTide=document.getElementById("roTide"), roRange=document.getElementById("roRange");
+      function phaseName(s){ const names=[[0.03,"New Moon"],[0.22,"Waxing crescent"],[0.28,"First quarter"],[0.47,"Waxing gibbous"],[0.53,"Full Moon"],[0.72,"Waning gibbous"],[0.78,"Last quarter"],[0.97,"Waning crescent"]]; for(let i=0;i<names.length;i++){ if(s<=names[i][0]) return names[i][1]; } return "New Moon"; }
+      function update(s){
+        const beta=Math.PI+2*Math.PI*s;
+        const bx=Math.cos(beta), by=Math.sin(beta);
+        moon.setAttribute("transform","translate("+(EC.x+R*bx)+","+(EC.y+R*by)+")");
+        const align=Math.abs(bx);
+        const mag=0.5+0.5*align;
+        const rx=80+20*mag, ry=80-12*mag;
+        water.setAttribute("rx",rx); water.setAttribute("ry",ry);
+        water.setAttribute("transform","rotate("+deg(beta)+" "+EC.x+" "+EC.y+")");
+        bulge.innerHTML='<circle cx="'+(EC.x+bx*rx)+'" cy="'+(EC.y+by*rx)+'" r="5" fill="#E2C88E"/><circle cx="'+(EC.x-bx*rx)+'" cy="'+(EC.y-by*rx)+'" r="5" fill="#E2C88E"/>';
+        roPhase.textContent=phaseName(s);
+        roAlign.textContent=align>0.7?"In line":align<0.3?"At right angles":"In between";
+        const spring=align>0.7, neap=align<0.3;
+        roTide.textContent=spring?"Spring tide":neap?"Neap tide":"In between";
+        roTide.style.color=spring?"#E89A4C":neap?"#6FB6E8":"#8fd19e";
+        roRange.textContent=spring?"Largest":neap?"Smallest":"Medium";
+      }
+      const slide=document.getElementById("tideSlide");
+      slide.addEventListener("input",function(){ update(slide.value/1000); });
+      update(0);
+    }
   }
 };
 
@@ -3117,7 +3179,7 @@ function animateStats(strip){
   });
 }
 function initReveal(){
-  if(reduceMotion){ document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in")); return; }
+  if(reduceMotion){ document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in")); document.querySelectorAll(".statstrip").forEach(animateStats); return; }
   if(!_revObs){
     _revObs = new IntersectionObserver((entries)=>{
       entries.forEach(e=>{
